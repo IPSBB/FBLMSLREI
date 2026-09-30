@@ -1,0 +1,22 @@
+.customer-signature-popup {
+    min-width: 32rem;
+    max-width: 95vw;
+
+    .signature-pad {
+        height: 14rem;
+        // Stops the browser from scrolling/zooming the POS while signing.
+        touch-action: none;
+        cursor: crosshair;
+    }
+}
+
+@media (max-width: 768px) {
+    .customer-signature-popup {
+        min-width: 0;
+        width: 95vw;
+
+        .signature-pad {
+            height: 11rem;
+        }
+    }
+}

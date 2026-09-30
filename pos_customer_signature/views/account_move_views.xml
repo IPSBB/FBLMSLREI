@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_move_form_customer_signature" model="ir.ui.view">
+        <field name="name">account.move.form.customer.signature</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@id='other_tab']//group" position="inside">
+                <group string="Customer Signature" invisible="not customer_signature">
+                    <field name="customer_signature_name"/>
+                    <field name="customer_signature" widget="image"
+                           options="{'size': [300, 120]}" nolabel="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

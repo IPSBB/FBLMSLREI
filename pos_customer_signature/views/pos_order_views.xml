@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_pos_pos_form_customer_signature" model="ir.ui.view">
+        <field name="name">pos.order.form.customer.signature</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lines']" position="after">
+                <group string="Customer Signature"
+                       invisible="not customer_signature">
+                    <field name="customer_signature_name" readonly="1"/>
+                    <field name="customer_signature" widget="image"
+                           options="{'size': [300, 120]}" readonly="1" nolabel="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

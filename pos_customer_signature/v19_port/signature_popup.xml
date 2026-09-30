@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Odoo 19 version of static/src/app/signature_popup.xml -->
+<templates id="template" xml:space="preserve">
+
+    <t t-name="pos_customer_signature.CustomerSignaturePopup">
+        <Dialog title="props.title" size="'md'" contentClass="'customer-signature-popup'">
+            <p class="text-muted mb-2" t-esc="props.body"/>
+
+            <canvas t-ref="signatureCanvas"
+                    class="signature-pad w-100 border rounded bg-white"
+                    t-on-pointerdown="onPointerDown"
+                    t-on-pointermove="onPointerMove"
+                    t-on-pointerup="onPointerUp"
+                    t-on-pointercancel="onPointerUp"
+                    t-on-pointerleave="onPointerUp"/>
+
+            <div class="d-flex align-items-center justify-content-between mt-2">
+                <small class="text-muted">Sign with your finger or a stylus.</small>
+                <button class="btn btn-sm btn-outline-secondary"
+                        t-att-disabled="state.isEmpty"
+                        t-on-click="clear">Clear</button>
+            </div>
+
+            <div t-if="props.askName" class="mt-3">
+                <label class="form-label mb-1" for="signer_name">Signed by</label>
+                <input id="signer_name" type="text" class="form-control"
+                       placeholder="Full name" t-model="state.name"/>
+            </div>
+
+            <t t-set-slot="footer">
+                <button class="btn btn-primary o-default-button"
+                        t-att-disabled="!canConfirm"
+                        t-on-click="confirm">Accept</button>
+                <button class="btn btn-secondary" t-on-click="() => props.close()">Back</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

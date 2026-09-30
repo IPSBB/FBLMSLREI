@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Renders the signature under the totals block of the invoice.
+        Move the xpath target if you want it elsewhere, e.g.
+            expr="//div[@name='comment']"              (next to the terms)
+            expr="//p[@name='payment_communication']"  (above the payment note)
+    -->
+    <template id="report_invoice_document_customer_signature"
+              inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@id='total']" position="after">
+            <div t-if="o.customer_signature" class="row mt-4 mb-2" name="customer_signature">
+                <div class="col-5 offset-7 text-center">
+                    <img t-att-src="image_data_uri(o.customer_signature)"
+                         alt="Customer Signature"
+                         style="max-height: 90px; max-width: 100%;"/>
+                    <div style="border-top: 1px solid #000;" class="mt-1 pt-1">
+                        <span t-if="o.customer_signature_name"
+                              t-field="o.customer_signature_name"/>
+                        <div class="text-muted" style="font-size: 0.8rem;">
+                            Signature of the customer
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>
