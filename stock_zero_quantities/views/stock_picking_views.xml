@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_zero_quantities" model="ir.ui.view">
+        <field name="name">stock.picking.form.zero.quantities</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="(//header/button[@name='button_validate'])[last()]" position="after">
+                <button name="action_zero_all_quantities"
+                        string="Zero Out Quantities"
+                        type="object"
+                        confirm="Are you sure you want to set ALL quantities on this receipt to zero?"
+                        invisible="picking_type_code != 'incoming' or state in ('done', 'cancel')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
