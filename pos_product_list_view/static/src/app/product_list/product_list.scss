@@ -1,0 +1,33 @@
+.o_pos_product_list_view {
+    table {
+        border-radius: 0.25rem;
+        overflow: hidden;
+    }
+    thead th {
+        white-space: nowrap;
+        font-weight: 600;
+        user-select: none;
+        z-index: 1;
+    }
+    .o_pos_sortable {
+        cursor: pointer;
+    }
+    .o_pos_info_col {
+        width: 1%;
+    }
+    .o_pos_product_row td {
+        padding-top: 0.6rem;
+        padding-bottom: 0.6rem;
+    }
+    .o_pos_product_row:active td {
+        background-color: rgba(0, 0, 0, 0.08);
+    }
+}
+
+.o_pos_view_switcher .btn {
+    min-width: 2.5rem;
+}
+
+.product .o_pos_qty_on_hand {
+    font-size: 0.75rem;
+}

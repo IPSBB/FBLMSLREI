@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_product_list_view.ProductCard" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('product-content')]" position="inside">
+            <span t-if="props.qtyOnHand" class="o_pos_qty_on_hand badge rounded-pill align-self-start mb-1"
+                  t-att-class="props.qtyOnHandNegative ? 'text-bg-danger' : 'text-bg-success'"
+                  title="Quantity on hand">
+                <i class="fa fa-cubes me-1" aria-hidden="true"/>
+                <t t-esc="props.qtyOnHand"/>
+            </span>
+        </xpath>
+    </t>
+</templates>
