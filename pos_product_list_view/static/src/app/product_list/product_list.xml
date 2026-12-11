@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_product_list_view.ProductsWidget" t-inherit="point_of_sale.ProductsWidget" t-inherit-mode="extension">
+
+        <!-- Grid / List toggle + stock refresh, next to the search box -->
+        <xpath expr="//div[hasclass('products-widget-control')]" position="inside">
+            <div class="o_pos_view_switcher d-flex align-items-center gap-1 px-2 flex-shrink-0">
+                <div class="btn-group" role="group" aria-label="Product display mode">
+                    <button type="button" class="btn btn-light border"
+                            t-att-class="{'active btn-secondary': !isListView}"
+                            title="Grid view" aria-label="Grid view"
+                            t-on-click="() => this.pos.setProductDisplayMode('grid')">
+                        <i class="fa fa-th-large" aria-hidden="true"/>
+                    </button>
+                    <button type="button" class="btn btn-light border"
+                            t-att-class="{'active btn-secondary': isListView}"
+                            title="List view" aria-label="List view"
+                            t-on-click="() => this.pos.setProductDisplayMode('list')">
+                        <i class="fa fa-list" aria-hidden="true"/>
+                    </button>
+                </div>
+                <button type="button" class="btn btn-light border"
+                        title="Refresh quantities on hand" aria-label="Refresh quantities on hand"
+                        t-att-disabled="pos.qtyRefreshing"
+                        t-on-click="onRefreshQty">
+                    <i class="fa fa-refresh" t-att-class="{'fa-spin': pos.qtyRefreshing}" aria-hidden="true"/>
+                </button>
+            </div>
+        </xpath>
+
+        <!-- Grid: only when grid mode is selected -->
+        <xpath expr="//div[contains(@t-attf-class, 'product-list ')]" position="attributes">
+            <attribute name="t-if">!isListView and productsToDisplay.length != 0 and pos.posHasValidProduct()</attribute>
+        </xpath>
+
+        <!-- Grid: pass quantity on hand to every card -->
+        <xpath expr="//ProductCard" position="attributes">
+            <attribute name="qtyOnHand">pos.formatQtyOnHand(product)</attribute>
+            <attribute name="qtyOnHandNegative">pos.isStockTracked(product) and (product.qty_available or 0) &lt;= 0</attribute>
+        </xpath>
+
+        <!-- List view -->
+        <xpath expr="//div[contains(@t-attf-class, 'product-list ')]" position="after">
+            <div t-elif="isListView and productsToDisplay.length != 0 and pos.posHasValidProduct()"
+                 class="o_pos_product_list_view p-1 p-lg-2">
+                <table class="table table-hover table-sm align-middle mb-0 bg-view">
+                    <thead class="sticky-top bg-view">
+                        <tr>
+                            <th class="o_pos_sortable" t-on-click="() => this.sortListBy('display_name')">
+                                Product <i t-attf-class="fa {{sortIcon('display_name')}}"/>
+                            </th>
+                            <th class="o_pos_sortable" t-on-click="() => this.sortListBy('default_code')">
+                                Internal Reference <i t-attf-class="fa {{sortIcon('default_code')}}"/>
+                            </th>
+                            <th class="o_pos_sortable text-end" t-on-click="() => this.sortListBy('lst_price')">
+                                Price <i t-attf-class="fa {{sortIcon('lst_price')}}"/>
+                            </th>
+                            <th class="o_pos_sortable text-end" t-on-click="() => this.sortListBy('qty_available')">
+                                On Hand <i t-attf-class="fa {{sortIcon('qty_available')}}"/>
+                            </th>
+                            <th class="o_pos_info_col"/>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="sortedProductsForList" t-as="product" t-key="product.id"
+                            class="o_pos_product_row cursor-pointer"
+                            tabindex="0"
+                            t-att-data-product-id="product.id"
+                            t-on-click="() => this.pos.addProductToCurrentOrder(product)"
+                            t-on-keypress="(ev) => (ev.code === 'Space' or ev.code === 'Enter') and this.pos.addProductToCurrentOrder(product)">
+                            <td class="fw-bolder text-wrap" t-esc="product.display_name"/>
+                            <td class="text-muted" t-esc="product.default_code or ''"/>
+                            <td class="text-end text-primary fw-bolder text-nowrap" t-esc="product.getFormattedUnitPrice()"/>
+                            <td class="text-end text-nowrap" t-att-class="qtyClass(product)">
+                                <t t-if="pos.isStockTracked(product)" t-esc="pos.formatQtyOnHand(product)"/>
+                                <t t-else="">–</t>
+                            </td>
+                            <td class="text-end">
+                                <button type="button" class="btn btn-sm btn-link text-muted p-0 px-2"
+                                        title="Product Information" aria-label="Product Information"
+                                        t-on-click.stop="() => this.onProductInfoClick(product)">
+                                    <i class="fa fa-info-circle" aria-hidden="true"/>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </xpath>
+    </t>
+</templates>
