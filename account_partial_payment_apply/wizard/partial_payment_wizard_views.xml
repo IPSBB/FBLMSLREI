@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_partial_payment_wizard_form" model="ir.ui.view">
+        <field name="name">account.partial.payment.wizard.form</field>
+        <field name="model">account.partial.payment.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Apply Payment">
+                <field name="line_id" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <group>
+                    <group string="Payment">
+                        <field name="partner_id" readonly="1"/>
+                        <field name="payment_ref"/>
+                        <field name="payment_date"/>
+                        <field name="available_amount"/>
+                    </group>
+                    <group string="Invoice">
+                        <field name="move_id" readonly="1" string="Invoice"/>
+                        <field name="invoice_residual"/>
+                    </group>
+                </group>
+                <group>
+                    <group>
+                        <field name="amount" class="fs-4 fw-bold" default_focus="1"/>
+                    </group>
+                    <group>
+                        <field name="remaining_payment"
+                               decoration-danger="remaining_payment &lt; 0"/>
+                        <field name="remaining_invoice"
+                               decoration-danger="remaining_invoice &lt; 0"/>
+                    </group>
+                </group>
+                <div class="text-muted small">
+                    Whatever is not applied stays on the customer's account as an outstanding
+                    credit and can be added to other invoices later.
+                </div>
+                <footer>
+                    <button name="action_apply" string="Apply" type="object"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button name="action_apply_full" string="Apply Maximum" type="object"
+                            class="btn-secondary" data-hotkey="w"/>
+                    <button string="Cancel" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
